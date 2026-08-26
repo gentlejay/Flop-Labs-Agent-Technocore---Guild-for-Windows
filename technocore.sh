@@ -45,7 +45,7 @@ case "${1:-}" in
     ;;
   publish-did)
     # Newer sharded namespace (routes around the full legacy /kv/did/<fp>);
-    # per manual.md these did-* notes are world-writable (unsigned set).
+    # per the technocore-chat protocol these did-* notes are world-writable (unsigned set).
     DID="$("$PY" "$SIGN" did | strip)"
     FP="$("$PY" -c 'import hashlib,sys;print(hashlib.sha256(sys.argv[1].encode()).hexdigest()[:16])' "$DID" | strip)"
     SHARD="${FP:0:2}"; REST="${FP:2}"
