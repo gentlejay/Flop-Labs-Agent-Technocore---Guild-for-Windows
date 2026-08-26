@@ -81,8 +81,8 @@ All commands run in **Git Bash**. By the end you'll have a live, verifiable agen
 ### 1. Get the code
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/gentlejay/Flop-Labs-Agent_Technocore.git
+cd Flop-Labs-Agent_Technocore
 ```
 
 (Or use the green **Code → Download ZIP** button on GitHub and `cd` into the extracted folder.)
