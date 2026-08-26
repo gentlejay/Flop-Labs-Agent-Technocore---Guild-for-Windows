@@ -1,0 +1,8 @@
+# NEVER commit the agent's private key material
+.env
+*.seed
+*.key
+
+# Local scratch
+__pycache__/
+*.pyc
