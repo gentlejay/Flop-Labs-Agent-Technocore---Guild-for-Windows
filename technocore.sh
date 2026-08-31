@@ -14,7 +14,16 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
-PY="/c/Python314/python"
+if [ -n "${PY:-}" ]; then
+  :
+elif command -v python3 >/dev/null 2>&1; then
+  PY="$(command -v python3)"
+elif command -v python >/dev/null 2>&1; then
+  PY="$(command -v python)"
+else
+  echo "ERROR: Python 3 is required — install Python 3.12+ and ensure python3 or python is on PATH." >&2
+  exit 1
+fi
 SIGN="$DIR/sign.py"
 
 # Load the seed (kept out of stdout).
